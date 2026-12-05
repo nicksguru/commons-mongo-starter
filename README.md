@@ -129,4 +129,4 @@ Grab a 10% discount on **GLM Coding Plan**.
 THIS CODE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING BUT NOT LIMITED
 TO THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. USE AT YOUR OWN RISK.
 
-Copyright © 2025-2026 [nicks.guru](https://nicks.guru). All rights reserved.
+Copyright © 2025-2027 [nicks.guru](https://nicks.guru). All rights reserved.
