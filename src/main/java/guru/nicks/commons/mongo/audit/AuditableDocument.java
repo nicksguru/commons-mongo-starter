@@ -47,6 +47,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @ToString
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 // for fetch graphs
 @FieldNameConstants
 @SuperBuilder(toBuilder = true)
@@ -57,11 +58,12 @@ public abstract class AuditableDocument<ID> implements Persistable<ID>, Serializ
      * Primary ID. This field name is reserved by Mongo.
      * <p>
      * WARNING: all documents stored in the same collection must use the same Mongo's internal ID representation. If
-     * some IDs are true strings (app-generated) and some are {@link org.bson.types.ObjectId} (Mongo-generated;
-     * converted to and from {@link String} transparently, but the difference remains under the hood), such operators as
-     * {@code lookup} will not work!
+     * some IDs are true strings (app-generated) and some are {@link ObjectId} (Mongo-generated; converted to and from
+     * {@link String} transparently, but the difference remains under the hood), such operators as {@code lookup} will
+     * not work!
      */
     @Id
+    @EqualsAndHashCode.Include
     private ID id;
 
     /**
