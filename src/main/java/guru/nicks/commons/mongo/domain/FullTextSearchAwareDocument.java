@@ -4,9 +4,9 @@ import guru.nicks.commons.mongo.audit.AuditableDocument;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.annotation.Nonnull;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.ToString;
 import lombok.experimental.FieldNameConstants;
 import lombok.experimental.SuperBuilder;
@@ -19,13 +19,15 @@ import java.util.function.Supplier;
  * This class should've been declared {@code abstract}, but it can't because of Lombok restrictions. Nevertheless, it
  * has no Mongo collection declared because it's a base class for others that need ngram-based fuzzy full text search.
  */
-@Data
 @NoArgsConstructor
+@Getter
+@Setter
+@ToString(callSuper = true)
+// for fetch graphs
 @FieldNameConstants
 @SuperBuilder(toBuilder = true)
-@EqualsAndHashCode(callSuper = true)
-@ToString(callSuper = true)
-public abstract class FullTextSearchAwareDocument<T> extends AuditableDocument<T> {
+@SuppressWarnings("java:S119") // allow non-single-letter type names in generics
+public abstract class FullTextSearchAwareDocument<ID> extends AuditableDocument<ID> {
 
     /**
      * Assigned automatically by a Mongo save listener.
