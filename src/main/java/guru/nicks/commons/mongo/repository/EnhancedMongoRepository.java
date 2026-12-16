@@ -233,7 +233,8 @@ public interface EnhancedMongoRepository<T extends Persistable<ID>, ID, E extend
             Predicate predicate = pair.getLeft();
             Collation collation = pair.getRight();
             Class<T> mappedClass = getDocumentClass();
-            getLog().info("Finding [{}] with filter {} / collation {} / pagination {}", mappedClass.getName(), filter,
+            // not 'info' because the filter may contain personal data
+            getLog().debug("Finding [{}] with filter {} / collation {} / pagination {}", mappedClass.getName(), filter,
                     collation, pageable);
 
             Document doc = createQueryDocument(predicate, mappedClass);
