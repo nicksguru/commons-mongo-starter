@@ -39,6 +39,8 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
 
 import java.math.BigDecimal;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
@@ -65,6 +67,11 @@ public class CommonsMongoAutoConfiguration {
      * {@code scheme://user:password@host1,host2/database?options}
      */
     private static final String DB_URI_FORMAT = "%s://%s:%s@%s/%s%s";
+
+    /**
+     * Same as {@link #DB_URI_FORMAT}, but without credentials (Mongo may work without any auth - during tests only).
+     */
+    private static final String DB_URI_NO_AUTH_FORMAT = "%s://%s/%s%s";
 
     /**
      * Tells MongoDB how to store UUIDs - as {@link UuidRepresentation#STANDARD}. This is not a conditional bean.
@@ -132,9 +139,23 @@ public class CommonsMongoAutoConfiguration {
             return explicitUri;
         }
 
-        return String.format(Locale.US, DB_URI_FORMAT, mongoProperties.getScheme(),
-                mongoProperties.getUsername(), mongoProperties.getPassword(),
+        // credentials are optional (e.g. tests run without auth); when present, they must be percent-encoded,
+        // otherwise special characters in them (such as '@' or ':') corrupt the URI
+        String username = mongoProperties.getUsername();
+        String password = mongoProperties.getPassword();
+
+        if (StringUtils.isNotBlank(username) && StringUtils.isNotBlank(password)) {
+            return String.format(Locale.US, DB_URI_FORMAT, mongoProperties.getScheme(),
+                    urlEncode(username), urlEncode(password),
+                    mongoProperties.getSeedList(), mongoProperties.getDatabase(), mongoProperties.getOptions());
+        }
+
+        return String.format(Locale.US, DB_URI_NO_AUTH_FORMAT, mongoProperties.getScheme(),
                 mongoProperties.getSeedList(), mongoProperties.getDatabase(), mongoProperties.getOptions());
+    }
+
+    private static String urlEncode(String value) {
+        return URLEncoder.encode(value, StandardCharsets.UTF_8);
     }
 
     /**
