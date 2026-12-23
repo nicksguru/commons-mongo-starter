@@ -29,7 +29,7 @@ See full version history on
             <groupId>guru.nicks.commons</groupId>
             <artifactId>bom</artifactId>
             <!-- 400.* for Sprint Boot 4; 100.* for Spring Boot 3 -->
-            <version>400.261217.0</version>
+            <version>400.261223.0</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -52,12 +52,13 @@ To browse the API documentation, click [here](https://nicks.guru/commons/commons
 
 Copy-paste-ready boilerplate for the classes of this module, one page per class (docs mirror the package structure).
 
-#### `guru.nicks.commons.mongo` — cascade save & FTS listener
+#### `guru.nicks.commons.mongo` — cascade save, FTS listener & utilities
 
 | Class                                                                                                                       | Purpose                                                                                                                      |
 |-----------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------|
 | [AbstractFullTextSearchAwareDocumentListener](docs/guru/nicks/commons/mongo/AbstractFullTextSearchAwareDocumentListener.md) | Rebuilds full-text-search ngram fields of documents on every Spring Data save (prefix = high priority, infix = low priority) |
 | [EnhancedMongoRepositoryValidator](docs/guru/nicks/commons/mongo/EnhancedMongoRepositoryValidator.md)                       | Fail-fast startup validation of enhanced repositories: materialized generics + argumentless exception constructors           |
+| [MongoArrayAppender](docs/guru/nicks/commons/mongo/MongoArrayAppender.md)                                                   | Atomic array append in a single aggregation-pipeline update; missing/non-array fields treated as empty; optional last-N cap  |
 | [MongoCascadeSave](docs/guru/nicks/commons/mongo/MongoCascadeSave.md)                                                       | Field annotation marking `@DBRef`/`@DocumentReference` references for transparent cascade insert/update on parent save       |
 | [MongoCascadeSaveCallback](docs/guru/nicks/commons/mongo/MongoCascadeSaveCallback.md)                                       | Reflection callback persisting cascade children (bulk replace-upsert per document class)                                     |
 | [MongoCascadeSaveListener](docs/guru/nicks/commons/mongo/MongoCascadeSaveListener.md)                                       | Mongo event listener running cascade save before every document save                                                         |
